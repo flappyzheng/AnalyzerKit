@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    AnalyzerKit：通用 C# 生命周期引用约束分析器（Roslyn Analyzer）。
+    - 不依赖任何游戏框架/Unity：被分析的类型、宿主基类、引用包装类型都可以通过配置指定；
+    - 默认配置面向 Fantasy-Next（Fantasy.Scene / Fantasy.Network.Session / Fantasy.Entitas.Entity）；
+    - Roslyn 锁 4.3.0、netstandard2.0，兼容 Unity 2021.3+ / .NET 6+ 的编译器；
+    - 既可 ProjectReference + OutputItemType=Analyzer 引用，也可 dotnet pack 出 nupkg
+      （analyzer 位于 analyzers/dotnet/cs，Unity 可直接拷贝 dll 到 Assets/Plugins 并勾选 RoslynAnalyzer）。
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsRoslynComponent>true</IsRoslynComponent>
+    <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <DevelopmentDependency>true</DevelopmentDependency>
+    <AssemblyName>AnalyzerKit</AssemblyName>
+    <RootNamespace>AnalyzerKit</RootNamespace>
+    <PackageId>AnalyzerKit</PackageId>
+    <Version>1.0.0</Version>
+    <Description>Generic Roslyn analyzer rules for lifecycle-bound object references (static scene/session/entity capture, entity component caching).</Description>
+    <Authors>flappyzheng</Authors>
+    <PackageTags>Roslyn;Analyzer;Lifecycle;Entity</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <NoWarn>$(NoWarn);NU5128</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.3.0" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="$(OutputPath)\$(AssemblyName).dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>
