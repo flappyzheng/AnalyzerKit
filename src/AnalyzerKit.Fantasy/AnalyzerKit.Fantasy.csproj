@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    AnalyzerKit.Fantasy：AnalyzerKit 的 Fantasy-Next 运行时配套（net10.0，引用 Fantasy-Next.Server）。
+    提供通过 AK0001/AK0002 所需的生命周期安全引用包装：
+    - EntityRef<T>：Fantasy.EntityReference<T> + IsDisposed 校验；
+    - SessionRef：Session + IsDisposed 校验。
+    分析器本体的默认 wrapper_type_names 已包含 EntityRef / EntityReference / SessionRef；
+    其他框架可在自己的运行时包中提供同名包装，无需引用本项目。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>AnalyzerKit.Fantasy</AssemblyName>
+    <RootNamespace>AnalyzerKit.Fantasy</RootNamespace>
+    <PackageId>AnalyzerKit.Fantasy</PackageId>
+    <Version>1.0.0</Version>
+    <Description>Fantasy-Next runtime reference wrappers (EntityRef/SessionRef) for AnalyzerKit AK0001/AK0002.</Description>
+    <Authors>flappyzheng</Authors>
+    <PackageTags>Analyzer;Fantasy;Lifecycle;Entity;Session</PackageTags>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Fantasy-Next.Server" Version="1.0.5" />
+  </ItemGroup>
+</Project>

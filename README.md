@@ -14,6 +14,26 @@
 引用包装类型（默认按简单名 `EntityRef` / `EntityReference` / `SessionRef`，也可写完整类型名）内部持有受管类型不报错：
 例如 Fantasy 自带的 `EntityReference<T>` 或业务封装的 `EntityRef<T>`（内部带 `IsDisposed` 校验）。
 
+### 运行时配套：`AnalyzerKit.Fantasy`
+
+`src/AnalyzerKit.Fantasy/`（net10.0，引用 `Fantasy-Next.Server`）提供开箱即用的安全引用包装：
+
+- `AnalyzerKit.Fantasy.EntityRef<T>`：包装 `Fantasy.EntityReference<T>` 并额外校验 `IsDisposed`，覆盖销毁窗口；
+- `AnalyzerKit.Fantasy.SessionRef`：包装 `Fantasy.Network.Session`，读取时校验 `IsDisposed`。
+
+```xml
+<ProjectReference Include="path/to/AnalyzerKit/src/AnalyzerKit.Fantasy/AnalyzerKit.Fantasy.csproj" />
+```
+
+```csharp
+using AnalyzerKit.Fantasy;
+
+EntityRef<Scene> _scene;          // 替代 static Scene / 字段 Scene
+SessionRef _session;              // 替代字段 Session
+```
+
+分析器默认 `wrapper_type_names` 已包含这三个简单名；其他框架可在自己的运行时包里提供同名包装，不强制引用本项目。
+
 ## 配置
 
 配置项支持三种方式，优先级：`.editorconfig`（按文件） > `.analyzerkit` 文件（按源码目录向上查找） > MSBuild 属性（全局） > 默认值。
@@ -131,7 +151,7 @@ dotnet pack src/AnalyzerKit/AnalyzerKit.csproj -c Release -o artifacts
 1. 构建 `AnalyzerKit.dll`（`dotnet build src/AnalyzerKit/AnalyzerKit.csproj -c Release`），复制到 `Assets/Plugins/AnalyzerKit/`；
 2. `.meta` 使用 `PluginImporter`（所有平台 `enabled: 0`、`validateReferences: 0`），并带 `labels: [RoslynAnalyzer]`（等价于 Inspector 勾选 **Roslyn Analyzer**）；
 3. 在 Unity 工程根目录放 `.analyzerkit` 配置文件（见上方“方式一”）；
-4. 用框架自带的 `Fantasy.EntityReference<Scene>` 或自定义 `EntityRef<T>` 替换静态 `Scene` 字段即可通过 AK0001；需要保留的全局单例可在声明处用 `#pragma warning disable AK0001` 局部抑制并写明原因；
+4. 用框架自带的 `Fantasy.EntityReference<Scene>` 或 `AnalyzerKit.Fantasy` 的 `EntityRef<T>` / `SessionRef` 替换静态 `Scene`/字段引用即可通过 AK0001；需要保留的全局单例可在声明处用 `#pragma warning disable AK0001` 局部抑制并写明原因；
 5. 框架/第三方源码目录（`Library/PackageCache/`、`Packages/`）建议配到 `exclude_path_prefixes`，避免分析无法修改的第三方代码。
 
 > 客户端实际配置可参考 `RollsRoyceClient/RollsRoyce/.analyzerkit`（`Fantasy.Scene` / `Fantasy.Session`；客户端静态 ECS 入口持有 Entity 组件属于架构约定，未把 `Fantasy.Entitas.Entity` 列入 `tracked_types`）。

@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/AnalyzerKit/AnalyzerKit.csproj" />
+    <Project Path="src/AnalyzerKit.Fantasy/AnalyzerKit.Fantasy.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/AnalyzerKit.Tests/AnalyzerKit.Tests.csproj" />
